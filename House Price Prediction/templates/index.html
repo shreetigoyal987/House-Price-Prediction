@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>House Price Prediction</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>House Price Prediction</h1>
+        <p class="subtitle">Enter California housing features to estimate property value.</p>
+
+        <form method="POST" action="/predict">
+            {% for name in feature_names %}
+            <div class="input-group">
+                <label for="{{ name }}">{{ name }}</label>
+                <input type="number" step="any" name="{{ name }}" id="{{ name }}" required>
+            </div>
+            {% endfor %}
+
+            <button type="submit">Predict Price</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-box">
+            {{ prediction_text }}
+        </div>
+        {% endif %}
+
+        <p class="created-by">Created by Shreeti</p>
+    </div>
+</body>
+</html>
